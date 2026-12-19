@@ -1,0 +1,691 @@
+/* ==========================================
+   HAMMING LAB
+   ORIGINAL PIXEL RPG THEME
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap');
+
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #d9f2e9;
+    color: #542d20;
+}
+
+button {
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* MAIN MENU */
+
+.main-menu {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        to bottom,
+        #8ed5e5,
+        #d9f2e9 70%,
+        #fff4cc
+    );
+}
+
+.menu-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    width: 90%;
+    max-width: 850px;
+}
+
+.welcome {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(22px, 5vw, 48px);
+    color: #8e351d;
+    line-height: 1.8;
+    text-shadow: 3px 3px #f6bc68;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+    color: #542d20;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.game-button {
+    min-width: 180px;
+    padding: 13px 20px;
+    background: #b95b25;
+    color: white;
+    border: 3px solid #71391f;
+    border-radius: 25px;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+
+    box-shadow: 3px 4px #71391f;
+}
+
+.game-button:hover {
+    background: #e58b43;
+    transform: translateY(-3px);
+}
+
+.game-button:active {
+    transform: translateY(2px);
+}
+
+
+/* PIXEL SCENERY */
+
+.hearts {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 27px;
+    z-index: 4;
+}
+
+.sun {
+    position: absolute;
+    top: 55px;
+    right: 35%;
+    width: 75px;
+    height: 75px;
+    background: #ffcc29;
+    border-radius: 50%;
+    box-shadow: 0 0 0 9px #ffdc68;
+}
+
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 35px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 -15px 0 -2px white;
+}
+
+.cloud-one {
+    top: 100px;
+    left: 10%;
+}
+
+.cloud-two {
+    top: 130px;
+    right: 12%;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 75px;
+    left: -20px;
+    width: 240px;
+    height: 350px;
+    background: #77717d;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    border: 5px solid #514b59;
+}
+
+.tree {
+    position: absolute;
+    bottom: 80px;
+    right: 30px;
+    width: 160px;
+    height: 240px;
+}
+
+.tree::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 60px;
+    width: 45px;
+    height: 130px;
+    background: #81502d;
+}
+
+.tree::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15px;
+    width: 135px;
+    height: 135px;
+    background: #55a93b;
+    border: 7px solid #315c2c;
+    border-radius: 45%;
+}
+
+.grass {
+    position: absolute;
+    bottom: 65px;
+    left: 0;
+    width: 100%;
+    height: 35px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #45b92a 0 20px,
+        #69d52c 20px 40px
+    );
+
+    border-top: 5px solid #278d27;
+    z-index: 3;
+}
+
+.soil {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+
+    background: repeating-linear-gradient(
+        0deg,
+        #713b28 0 15px,
+        #91472e 15px 30px
+    );
+
+    border-top: 8px solid #70402c;
+    z-index: 3;
+}
+
+
+/* LEARNING PAGE */
+
+.learning-page {
+    min-height: 100vh;
+    padding: 25px 5%;
+
+    background: linear-gradient(
+        to bottom,
+        #8ed5e5,
+        #d9f2e9 70%,
+        #fff4cc
+    );
+}
+
+.learning-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.game-logo {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+    color: #8e351d;
+}
+
+.level-label {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.back-button {
+    background: #fffdf2;
+    color: #71391f;
+    border: 3px solid #71391f;
+    padding: 10px 15px;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+
+    box-shadow: 3px 3px #a78660;
+}
+
+.back-button:hover {
+    background: #f6bc68;
+    transform: translateY(-2px);
+}
+
+
+/* HEADING */
+
+.learning-heading {
+    text-align: center;
+    margin: 60px 0 35px;
+}
+
+.learning-heading h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(20px, 4vw, 34px);
+    color: #8e351d;
+    line-height: 1.8;
+    text-shadow: 3px 3px #f6bc68;
+    margin: 15px 0;
+}
+
+.learning-heading p {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #71391f;
+}
+
+
+/* PROGRESS BAR */
+
+.progress-box {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    padding: 18px;
+
+    background: #fffdf2;
+    border: 3px solid #71391f;
+    box-shadow: 4px 5px #a78660;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+
+    margin-bottom: 13px;
+}
+
+.progress-track {
+    height: 17px;
+    background: #d4c5a2;
+    border: 2px solid #795535;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #68bd4b;
+    transition: width 0.4s ease;
+}
+
+
+/* CHAPTER CARDS */
+
+.chapter-grid {
+    max-width: 1050px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.chapter-card {
+    padding: 25px;
+    min-height: 260px;
+    min-width: 0;
+
+    border: 3px solid #71391f;
+    box-shadow: 5px 6px #a78660;
+
+    transition: 0.25s ease;
+}
+
+.chapter-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 7px 10px #a78660;
+}
+
+.card-one {
+    background: #fff0ce;
+}
+
+.card-two {
+    background: #d5eab7;
+}
+
+.card-three {
+    background: #f6d5a7;
+}
+
+.card-four {
+    background: #cce8ed;
+}
+
+.card-five {
+    background: #ddd3ef;
+}
+
+.chapter-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #fffdf2;
+    border: 3px solid #71391f;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+
+    margin-bottom: 18px;
+}
+
+.chapter-tag {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+    color: #8e351d;
+}
+
+.chapter-card h2 {
+    font-size: 21px;
+    font-weight: 900;
+    margin: 15px 0 10px;
+    color: #542d20;
+}
+
+.chapter-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 70px;
+    color: #542d20;
+}
+
+.chapter-card .game-button {
+    margin-top: 12px;
+}
+
+
+/* LESSON AREA */
+
+.lesson-area {
+    display: none;
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.lesson-content {
+    margin-top: 30px;
+    background: #fffdf2;
+
+    border: 4px solid #71391f;
+    padding: 35px;
+
+    box-shadow: 6px 7px #a78660;
+
+    line-height: 1.8;
+}
+
+#lessonNumber {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    color: #b95b25;
+}
+
+.lesson-content h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(15px, 3vw, 22px);
+    line-height: 1.8;
+    color: #8e351d;
+    margin: 20px 0;
+}
+
+.lesson-content h2 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #8e351d;
+    margin: 22px 0 10px;
+}
+
+.lesson-content h3 {
+    font-size: 18px;
+    font-weight: 900;
+    margin: 18px 0 10px;
+}
+
+.lesson-content p {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.lesson-content ul {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+
+/* LESSON TABS */
+
+.lesson-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 25px 0;
+    padding-bottom: 15px;
+
+    border-bottom: 3px dashed #c4a477;
+}
+
+.lesson-tabs button {
+    padding: 13px;
+
+    background: #d5eab7;
+    color: #542d20;
+
+    border: 3px solid #71391f;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+}
+
+.lesson-tabs button:hover {
+    background: #f6bc68;
+    transform: translateY(-2px);
+}
+
+#lessonPart {
+    min-height: 300px;
+    padding: 10px 0;
+}
+
+
+/* CALCULATION BOX */
+
+.calculation-box {
+    background: #fff0ce;
+    border: 3px dashed #a17b4e;
+
+    padding: 18px;
+    margin: 18px 0;
+
+    line-height: 2;
+    font-weight: 700;
+    color: #67452c;
+
+    overflow-x: auto;
+}
+
+
+/* BIT TABLE */
+
+.bit-table {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    margin: 15px 0;
+}
+
+.bit-table div {
+    min-width: 0;
+    text-align: center;
+
+    background: #f6bc68;
+    border: 2px solid #71391f;
+
+    padding: 12px 2px;
+    font-weight: 900;
+    font-size: 13px;
+}
+
+.bit-names div {
+    background: #9ed5a0;
+}
+
+
+/* PRACTICE */
+
+#practiceAnswer {
+    width: 100%;
+    max-width: 350px;
+
+    display: block;
+    margin: 20px 0;
+    padding: 14px;
+
+    border: 3px solid #a17b4e;
+    background: white;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+}
+
+#lessonPart button {
+    background: #b95b25;
+    color: white;
+
+    border: 3px solid #71391f;
+
+    padding: 13px 18px;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+}
+
+#lessonPart button:hover {
+    background: #e58b43;
+}
+
+.correct {
+    color: #338b43;
+    font-weight: 900;
+}
+
+.wrong {
+    color: #c44738;
+    font-weight: 900;
+}
+
+
+/* COMPLETE BUTTON */
+
+#completeButton {
+    margin-top: 25px;
+    padding: 14px 20px;
+
+    background: #b95b25;
+    color: white;
+
+    border: 3px solid #71391f;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 8px;
+}
+
+#completeButton:hover {
+    background: #e58b43;
+}
+
+#completeButton:disabled {
+    background: #78ad63;
+    cursor: default;
+}
+
+
+/* FOOTER */
+
+.learning-footer {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 60px;
+    padding: 20px;
+    color: #795332;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+
+    .chapter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .level-label {
+        display: none;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .chapter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-heading {
+        margin-top: 45px;
+    }
+
+    .lesson-content {
+        padding: 20px;
+    }
+
+    .lesson-tabs button {
+        flex: 1;
+        font-size: 7px;
+    }
+
+    .progress-info {
+        font-size: 7px;
+    }
+
+    .game-logo {
+        font-size: 8px;
+    }
+
+    .hearts {
+        font-size: 19px;
+        right: 15px;
+    }
+
+}

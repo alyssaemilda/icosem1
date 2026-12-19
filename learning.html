@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamming Lab | Learning Mode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="learning-page">
+
+        <nav class="learning-nav">
+            <a href="index.html" class="back-button">← MAIN MENU</a>
+            <span class="game-logo">HAMMING LAB</span>
+            <span class="level-label">LEARNING MODE</span>
+        </nav>
+
+        <section class="learning-heading">
+            <h1>LEARNING MODE</h1>
+            <p>WELCOME, PLAYER! LET'S LEARN HAMMING CODE (7,4)</p>
+        </section>
+
+        <section class="progress-box">
+            <div class="progress-info">
+                <span>YOUR LEARNING PROGRESS</span>
+                <span id="progressText">0 / 5 COMPLETED</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </section>
+
+        <section id="chapterMenu" class="chapter-grid">
+
+            <article class="chapter-card card-one">
+                <div class="chapter-icon">01</div>
+                <span class="chapter-tag">LEVEL 01</span>
+                <h2>Hamming Code Basics</h2>
+                <p>Understand Hamming Code, data bits, check bits and even parity.</p>
+                <button class="game-button" onclick="openLesson(1)">START LEVEL</button>
+            </article>
+
+            <article class="chapter-card card-two">
+                <div class="chapter-icon">02</div>
+                <span class="chapter-tag">LEVEL 02</span>
+                <h2>Arranging Bit Positions</h2>
+                <p>Learn how the seven bit positions are arranged in Hamming (7,4).</p>
+                <button class="game-button" onclick="openLesson(2)">START LEVEL</button>
+            </article>
+
+            <article class="chapter-card card-three">
+                <div class="chapter-icon">03</div>
+                <span class="chapter-tag">LEVEL 03</span>
+                <h2>Calculating Word Stored</h2>
+                <p>Place the data bits and calculate the check bits before transmission.</p>
+                <button class="game-button" onclick="openLesson(3)">START LEVEL</button>
+            </article>
+
+            <article class="chapter-card card-four">
+                <div class="chapter-icon">04</div>
+                <span class="chapter-tag">LEVEL 04</span>
+                <h2>Calculating Word Fetched</h2>
+                <p>Understand the received word and recalculate its parity results.</p>
+                <button class="game-button" onclick="openLesson(4)">START LEVEL</button>
+            </article>
+
+            <article class="chapter-card card-five">
+                <div class="chapter-icon">05</div>
+                <span class="chapter-tag">LEVEL 05</span>
+                <h2>Error Detection and Correction</h2>
+                <p>Calculate the syndrome, locate the error and correct the bit.</p>
+                <button class="game-button" onclick="openLesson(5)">START LEVEL</button>
+            </article>
+
+        </section>
+
+        <section id="lessonArea" class="lesson-area">
+
+            <button class="game-button" onclick="showChapterMenu()">
+                ← CHAPTER MENU
+            </button>
+
+            <div class="lesson-content">
+                <span id="lessonNumber">CHAPTER 01</span>
+                <h1 id="lessonTitle">Hamming Code Basics</h1>
+                <div id="lessonText"></div>
+
+                <button id="completeButton" onclick="completeLesson()">
+                    COMPLETE CHAPTER ✓
+                </button>
+            </div>
+
+        </section>
+
+        <footer class="learning-footer">
+            HAMMING LAB • LEARN, PLAY AND UNDERSTAND!
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
