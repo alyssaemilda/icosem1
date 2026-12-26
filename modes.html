@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamming Lab | Simulator Mode</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="simulator.css">
+</head>
+<body>
+    <main class="learning-page simulator-page">
+        <nav class="learning-nav">
+            <a href="index.html" class="back-button">← MAIN MENU</a>
+            <span class="game-logo">HAMMING LAB</span>
+            <span class="level-label">SIMULATOR MODE</span>
+        </nav>
+
+        <section class="learning-heading">
+            <h1>HAMMING CODE SIMULATOR</h1>
+            <p>TEST, DETECT AND CORRECT A SINGLE-BIT ERROR</p>
+        </section>
+
+        <section class="simulator-card">
+            <div class="simulator-intro">
+                <h2>ERROR DETECTION &amp; CORRECTION</h2>
+                <p>
+                    Enter a 7-bit received code (Word Fetched). The simulator
+                    checks the even-parity groups, calculates the syndrome,
+                    identifies the error position and corrects one incorrect bit.
+                </p>
+            </div>
+
+            <form id="simulatorForm" novalidate>
+                <label for="receivedCode">ENTER 7-BIT BINARY CODE</label>
+                <div class="input-row">
+                    <input
+                        type="text"
+                        id="receivedCode"
+                        name="receivedCode"
+                        maxlength="7"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="e.g. 1110010"
+                        aria-describedby="inputHint inputError"
+                    >
+                    <button type="submit" class="game-button">ANALYSE CODE</button>
+                </div>
+                <p id="inputHint" class="field-hint">
+                    Enter exactly 7 digits using only 0 and 1. The leftmost digit is position 7.
+                </p>
+                <p id="inputError" class="input-error" role="alert" aria-live="polite"></p>
+            </form>
+
+            <div class="example-row">
+                <span>Try the example from the learning chapter:</span>
+                <button type="button" id="exampleButton" class="small-button">LOAD 1110010</button>
+            </div>
+        </section>
+
+        <section id="results" class="simulator-card results-card" hidden aria-live="polite">
+            <h2>SIMULATION RESULTS</h2>
+
+            <div class="result-summary">
+                <div class="summary-item">
+                    <span class="summary-label">RECEIVED CODE</span>
+                    <strong id="receivedDisplay">—</strong>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">SYNDROME (S4 S2 S1)</span>
+                    <strong id="syndromeDisplay">—</strong>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">ERROR POSITION</span>
+                    <strong id="positionDisplay">—</strong>
+                </div>
+            </div>
+
+            <h3>BIT POSITION ANALYSIS</h3>
+            <p class="section-note">Positions are counted from right to left, with the rightmost bit as position 1.</p>
+            <div id="bitGrid" class="sim-bit-grid"></div>
+
+            <h3>SYNDROME CALCULATION</h3>
+            <div id="parityDetails" class="parity-details"></div>
+
+            <div id="correctionPanel" class="correction-panel">
+                <h3>CORRECTED BINARY CODE</h3>
+                <div class="corrected-code-row">
+                    <strong id="correctedCode">—</strong>
+                    <span id="correctionStatus"></span>
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <h3>HOW THE CORRECTION WORKS</h3>
+                <ol id="explanationList"></ol>
+            </div>
+
+            <p class="simulator-warning">
+                Note: This simulator assumes that there is at most one incorrect bit.
+                Standard Hamming (7,4) can correct a single-bit error; a non-zero
+                syndrome from multiple errors may point to an incorrect position.
+            </p>
+
+            <button type="button" id="resetButton" class="game-button reset-button">TRY ANOTHER CODE</button>
+        </section>
+
+        <footer class="learning-footer">
+            HAMMING LAB • LEARN, PLAY AND UNDERSTAND!
+        </footer>
+    </main>
+
+    <script src="simulator.js"></script>
+</body>
+</html>

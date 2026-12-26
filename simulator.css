@@ -1,0 +1,358 @@
+/* ==========================================
+   HAMMING LAB - SIMULATOR PAGE
+   Uses the colours and typography from styles.css
+========================================== */
+
+.simulator-page {
+    padding-bottom: 35px;
+}
+
+.simulator-card {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    padding: 28px;
+    background: #fffdf2;
+    border: 4px solid #71391f;
+    box-shadow: 6px 7px #a78660;
+}
+
+.simulator-intro {
+    margin-bottom: 25px;
+}
+
+.simulator-card h2,
+.simulator-card h3 {
+    color: #8e351d;
+    font-weight: 900;
+}
+
+.simulator-card h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(13px, 2.4vw, 18px);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.simulator-card h3 {
+    font-size: 18px;
+    margin: 28px 0 12px;
+}
+
+.simulator-card p {
+    line-height: 1.7;
+}
+
+#simulatorForm label {
+    display: block;
+    margin-bottom: 10px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    line-height: 1.8;
+    color: #71391f;
+}
+
+.input-row {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#receivedCode {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 3px solid #a17b4e;
+    background: white;
+    color: #542d20;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    letter-spacing: 4px;
+}
+
+#receivedCode:focus {
+    outline: 3px solid #f6bc68;
+    outline-offset: 2px;
+}
+
+.input-row .game-button {
+    flex: 0 1 auto;
+}
+
+.field-hint,
+.input-error {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.field-hint {
+    color: #795332;
+}
+
+.input-error {
+    min-height: 20px;
+    color: #c44738;
+    font-weight: 900;
+}
+
+.example-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 2px dashed #c4a477;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.small-button {
+    padding: 9px 12px;
+    background: #d5eab7;
+    border: 2px solid #71391f;
+    color: #542d20;
+    font-weight: 900;
+}
+
+.small-button:hover {
+    background: #f6bc68;
+}
+
+.results-card[hidden] {
+    display: none;
+}
+
+.result-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 28px;
+}
+
+.summary-item {
+    min-width: 0;
+    padding: 16px 10px;
+    text-align: center;
+    background: #fff0ce;
+    border: 3px solid #a17b4e;
+}
+
+.summary-label {
+    display: block;
+    min-height: 30px;
+    margin-bottom: 10px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 7px;
+    line-height: 1.7;
+    color: #795332;
+}
+
+.summary-item strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(13px, 2vw, 19px);
+    color: #8e351d;
+}
+
+.section-note {
+    margin-top: -5px;
+    font-size: 13px;
+    color: #795332;
+}
+
+.sim-bit-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+    margin: 16px 0 25px;
+}
+
+.sim-bit-cell {
+    position: relative;
+    min-width: 0;
+    padding: 12px 3px;
+    text-align: center;
+    background: #d5eab7;
+    border: 2px solid #71391f;
+}
+
+.sim-bit-cell:nth-child(even) {
+    background: #fff0ce;
+}
+
+.bit-position,
+.bit-type {
+    display: block;
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+.bit-value {
+    display: block;
+    margin: 8px 0;
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(16px, 3vw, 23px);
+    color: #542d20;
+}
+
+.error-bit {
+    background: #f5c1a9 !important;
+    border: 3px solid #c44738;
+}
+
+.error-bit .bit-value {
+    color: #c44738;
+}
+
+.error-marker {
+    display: block;
+    margin-top: 7px;
+    color: #c44738;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 7px;
+}
+
+.parity-details {
+    display: grid;
+    gap: 10px;
+}
+
+.parity-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: #fff0ce;
+    border: 2px dashed #a17b4e;
+    font-size: 13px;
+}
+
+.parity-row strong {
+    color: #71391f;
+}
+
+.parity-row b {
+    color: #338b43;
+    font-size: 11px;
+}
+
+.correction-panel {
+    margin-top: 28px;
+    padding: 20px;
+    background: #d5eab7;
+    border: 3px solid #4e8b42;
+}
+
+.correction-panel h3 {
+    margin-top: 0;
+}
+
+.corrected-code-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.corrected-code-row strong {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(20px, 4vw, 30px);
+    letter-spacing: 4px;
+    color: #286b35;
+    overflow-wrap: anywhere;
+}
+
+.correct-status,
+.no-error {
+    color: #286b35;
+    font-weight: 900;
+}
+
+.no-error-panel {
+    background: #dcecf0;
+    border-color: #5b9eaa;
+}
+
+.explanation-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff0ce;
+    border: 3px dashed #a17b4e;
+}
+
+.explanation-box h3 {
+    margin-top: 0;
+}
+
+.explanation-box ol {
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+.explanation-box li {
+    padding-left: 5px;
+    margin: 7px 0;
+}
+
+.simulator-warning {
+    margin: 20px 0;
+    padding: 13px;
+    background: #f6d5a7;
+    border-left: 5px solid #b95b25;
+    font-size: 13px;
+}
+
+.reset-button {
+    display: block;
+    margin: 20px auto 0;
+}
+
+@media (max-width: 650px) {
+    .simulator-card {
+        padding: 20px 15px;
+    }
+
+    .result-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-label {
+        min-height: 0;
+    }
+
+    .parity-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .sim-bit-grid {
+        gap: 3px;
+    }
+
+    .sim-bit-cell {
+        padding: 9px 1px;
+    }
+
+    .bit-position,
+    .bit-type {
+        font-size: 7px;
+    }
+
+    .error-marker {
+        font-size: 6px;
+    }
+
+    #receivedCode {
+        font-size: 13px;
+        letter-spacing: 3px;
+    }
+
+    .input-row .game-button {
+        width: 100%;
+    }
+}
